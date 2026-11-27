@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if user %}Dashboard{% else %}Login{% endif %} - DRV PC Cleaner</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div id="sidebar-overlay" class="sidebar-overlay" onclick="toggleSidebar()"></div>
+  <div id="toasts" class="toast-container"></div>
+  {% if not user %}
+  <div class="login-wrap">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-brand">
+          <div class="brand-icon"><i class="fa-solid fa-broom"></i></div>
+          <div class="brand-text">DRV<br><span style="font-size:0.75rem;opacity:0.9;display:block;margin-top:2px">PC Cleaner</span></div>
+        </div>
+        <h2>Welcome back</h2>
+        <p>Sign in to your DRV account to start SafeCleaning.</p>
+      </div>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+      <div class="divider"><span>Or continue with Google</span></div>
+      <a href="{{ url_for('auth_google') }}" class="btn-google-block">
+        <i class="fa-brands fa-google"></i> Login with Google
+      </a>
+      <div class="login-footer">
+        DRV &bull; SafeCleaning for everyday use.<br>
+        <span style="font-size:0.75rem;opacity:0.7">Items are backed up before removal.</span>
+      </div>
+    </div>
+  </div>
+  {% else %}
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-broom"></i></div>
+      <div class="brand-text">DRV<br><span style="font-size:0.7rem;opacity:0.9;display:block;margin-top:2px">PC Cleaner</span></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-item"><a href="#" class="nav-link active"><i class="fa-solid fa-house"></i> Dashboard</a></div>
+      <div class="nav-item"><a href="#" class="nav-link" onclick="loadHistory()"><i class="fa-solid fa-clock-rotate-left"></i> History</a></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-shield-halved"></i> SafeCleaning</a></div>
+      <div class="nav-item"><a href="#" class="nav-link"><i class="fa-solid fa-database"></i> Database</a></div>
+      <div class="nav-divider"></div>
+      <div class="nav-item"><a href="{{ url_for('logout') }}" class="nav-link" style="color:var(--text-dim)"><i class="fa-solid fa-sign-out-alt"></i> Logout</a></div>
+    </nav>
+    <div class="user-card">
+      <div class="user-avatar">{{ user.name | slice(0,1) | upper }}</div>
+      <div class="user-meta">
+        <span class="name">{{ user.name }}</span>
+        <span class="email">{{ user.email }}</span>
+      </div>
+      <button class="btn-logout" onclick="location.href='{{ url_for('logout') }}'"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu-btn" onclick="toggleSidebar()"><i class="fa-solid fa-bars"></i></button>
+      <div>
+        <h1>DRV - PC Cleaner</h1>
+        <div class="subtitle">SafeCleaning &bull; 10 features &bull; Daily use</div>
+      </div>
+      <button class="btn-logout-top" onclick="location.href='{{ url_for('logout') }}'"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+    </header>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-user"></i></div>
+        <div class="stat-body">
+          <div class="label">Logged in as</div>
+          <div class="value">{{ user.name }}</div>
+          <div class="sub">{{ user.email }}</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="stat-body">
+          <div class="label">Features available</div>
+          <div class="value">10</div>
+          <div class="sub">SafeCleaning ready</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-history"></i></div>
+        <div class="stat-body">
+          <div class="label">Operations logged</div>
+          <div class="value" id="history-count">{{ history | length }}</div>
+          <div class="sub">Stored in SQLite DB</div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-title"><i class="fa-solid fa-cog"></i> SafeCleaning Features</div>
+      <div class="features-grid">
+        {% for key, meta in features.items() %}
+        <div class="feature-card" id="card-{{ key }}">
+          <div class="feature-header">
+            <div class="feature-icon"><i class="{{ meta.icon }}"></i></div>
+            <span class="feature-tag">Safe</span>
+          </div>
+          <div class="feature-name">{{ meta.name }}</div>
+          <div class="feature-desc">{{ meta.desc }}</div>
+          <div class="feature-meta">Not scanned yet</div>
+          <div class="feature-actions">
+            <button class="btn-scan" onclick="scanFeature(this, '{{ key }}')" title="Scan"><i class="fa-solid fa-magnifying-glass"></i> Scan</button>
+            <button class="btn-clean" onclick="cleanFeature(this, '{{ key }}')" title="Clean"><i class="fa-solid fa-broom"></i> Clean</button>
+          </div>
+          <div class="feature-progress"><div class="bar"></div></div>
+          <div class="feature-result"></div>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Cleaning History</div>
+      <table class="history-table">
+        <thead>
+          <tr><th>Feature</th><th>Items Cleaned</th><th>Space Freed</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody id="history-body">
+          {% for l in history %}
+          <tr>
+            <td><strong>{{ l.feature }}</strong></td>
+            <td>{{ l.files_cleaned }}</td>
+            <td>{{ l.space_freed_mb }} MB</td>
+            <td><span class="badge badge-{{ l.status }}">{{ l.status }}</span></td>
+            <td>{{ l.created_at }}</td>
+          </tr>
+          {% endfor %}
+          {% if not history %}
+          <tr><td colspan="5" class="empty">No cleaning activity yet. Run a scan and clean to log activity.</td></tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </section>
+  </main>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    function toggleSidebar() {
+      const sidebar = document.querySelector(".sidebar");
+      const overlay = document.getElementById("sidebar-overlay");
+      const isOpen = sidebar.classList.contains("open");
+      if (isOpen) {
+        sidebar.classList.remove("open");
+        overlay.classList.remove("active");
+      } else {
+        sidebar.classList.add("open");
+        overlay.classList.add("active");
+      }
+    }
+    document.addEventListener("DOMContentLoaded", function() {
+      if (document.getElementById("history-body")) loadHistory();
+    });
+  </script>
+</body>
+</html>

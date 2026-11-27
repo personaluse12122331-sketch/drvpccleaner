@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+{% block title %}Overview — DRV PC Cleaner{% endblock %}
+
+{% block content %}
+<div class="app-shell">
+  <div class="sidebar-scrim" id="sidebar-scrim" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="app-sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}" aria-label="DRV PC Cleaner home">
+      <span class="brand-mark"><i class="fa-solid fa-broom"></i></span>
+      <span class="brand-copy"><strong>DRV<span>.</span></strong><small>PC CLEANER</small></span>
+      <span class="brand-version">01</span>
+    </a>
+
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="nav">
+      <a href="{{ url_for('dashboard') }}" class="nav-link active">
+        <i class="fa-solid fa-grid-2"></i><span>Overview</span><b class="nav-current"></b>
+      </a>
+      <a href="{{ url_for('api_history') }}" class="nav-link">
+        <i class="fa-solid fa-clock-rotate-left"></i><span>Activity history</span>
+      </a>
+      <div class="nav-separator"></div>
+      <div class="nav-caption nav-caption-inner">TOOLS</div>
+      <a href="#features" class="nav-link">
+        <i class="fa-solid fa-shield-halved"></i><span>SafeCleaning</span><span class="nav-count">10</span>
+      </a>
+      <a href="#history" class="nav-link">
+        <i class="fa-solid fa-database"></i><span>Cleaning records</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="protection-card">
+        <div class="protection-orbit"><i class="fa-solid fa-shield-halved"></i></div>
+        <span class="eyebrow">PROTECTION STATUS</span>
+        <strong>Safety comes first.</strong>
+        <p>Your items are backed up before removal.</p>
+        <span class="protection-live"><i></i> BACKUP PROTOCOL ACTIVE</span>
+      </div>
+      <div class="profile-row">
+        <div class="profile-avatar">{{ user.name | slice(0,1) | upper }}</div>
+        <div class="profile-info"><strong>{{ user.name }}</strong><small>{{ user.email }}</small></div>
+        <a class="profile-logout" href="{{ url_for('logout') }}" title="Logout" aria-label="Logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" type="button" onclick="openSidebar()" aria-label="Open navigation"><i class="fa-solid fa-bars"></i></button>
+        <div class="breadcrumbs"><span>DRV</span><i class="fa-solid fa-chevron-right"></i><strong>Overview</strong></div>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-status"><i></i> SYSTEM READY</span>
+        <span class="topbar-date"><i class="fa-regular fa-calendar"></i> SAFE CLEANING CONSOLE</span>
+        <div class="topbar-avatar">{{ user.name | slice(0,1) | upper }}</div>
+      </div>
+    </header>
+
+    <section class="hero-panel">
+      <div class="hero-grid"></div>
+      <div class="hero-content">
+        <div class="hero-kicker"><span class="kicker-line"></span> YOUR DIGITAL SPACE, REFINED</div>
+        <h1>Less clutter.<br><em>More control.</em></h1>
+        <p>A smarter, safer way to keep your PC clean. Review your system tools, scan for unnecessary files, and stay in control of every cleanup.</p>
+        <a class="hero-cta" href="#features"><span>Explore cleaning tools</span><i class="fa-solid fa-arrow-down"></i></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-ring ring-one"></div><div class="hero-ring ring-two"></div><div class="hero-ring ring-three"></div>
+        <div class="hero-core"><i class="fa-solid fa-broom"></i></div>
+        <div class="hero-float float-top"><span class="float-dot"></span> SAFE CLEANING <b>01 / 10</b></div>
+        <div class="hero-float float-bottom"><i class="fa-solid fa-shield-halved"></i> BACKUP BEFORE REMOVAL</div>
+        <div class="hero-coordinate">DRV / SYSTEM CARE<br>EST. 2026</div>
+      </div>
+      <div class="hero-index"><span>01</span><i></i><span>OVERVIEW</span></div>
+    </section>
+
+    <section class="stats-section" aria-label="Dashboard statistics">
+      <div class="section-heading">
+        <div><span class="eyebrow">AT A GLANCE</span><h2>System overview</h2></div>
+        <span class="section-note">YOUR WORKSPACE / 001</span>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card stat-user">
+          <div class="stat-top"><span class="stat-label">SIGNED IN AS</span><span class="stat-symbol"><i class="fa-regular fa-user"></i></span></div>
+          <strong class="stat-value stat-user-value">{{ user.name }}</strong>
+          <span class="stat-foot">{{ user.email }}</span>
+          <div class="stat-bottom-line"><span></span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">AVAILABLE TOOLS</span><span class="stat-symbol"><i class="fa-solid fa-layer-group"></i></span></div>
+          <strong class="stat-value">10<span class="stat-unit"> / 10</span></strong>
+          <span class="stat-foot">SafeCleaning modules ready</span>
+          <div class="stat-bottom-line"><span></span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-label">TOTAL OPERATIONS</span><span class="stat-symbol"><i class="fa-solid fa-chart-line"></i></span></div>
+          <strong class="stat-value">{{ history | length }}<span class="stat-unit"> LOGS</span></strong>
+          <span class="stat-foot">Recorded in your local database</span>
+          <div class="stat-bottom-line"><span></span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="tools-section" id="features">
+      <div class="section-heading tools-heading">
+        <div><span class="eyebrow">THE CLEANING SUITE</span><h2>Tools built for a cleaner PC<span class="heading-period">.</span></h2></div>
+        <div class="tools-heading-right"><span class="tool-count">10</span><span>AVAILABLE<br>MODULES</span></div>
+      </div>
+      <div class="features-grid">
+        {% for key, meta in features.items() %}
+        <article class="feature-card" id="card-{{ key }}">
+          <div class="feature-card-top">
+            <span class="feature-index">{{ "%02d" | format(loop.index) }}</span>
+            <span class="feature-icon"><i class="{{ meta.icon }}"></i></span>
+            <span class="feature-tag"><i></i> SAFE</span>
+          </div>
+          <h3 class="feature-name">{{ meta.name }}</h3>
+          <p class="feature-desc">{{ meta.desc }}</p>
+          <div class="feature-meta"><span class="feature-meta-dot"></span><span class="feature-meta-text">Ready when you are</span><span class="feature-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span></div>
+          <div class="feature-actions">
+            <button class="btn-scan" onclick="scanFeature(this, '{{ key }}')" title="Scan {{ meta.name }}"><i class="fa-solid fa-magnifying-glass"></i><span>Scan</span></button>
+            <button class="btn-clean" onclick="cleanFeature(this, '{{ key }}')" title="Clean {{ meta.name }}"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Clean</span></button>
+          </div>
+          <div class="feature-progress"><div class="bar"></div></div>
+          <div class="feature-result" aria-live="polite"></div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="history-section" id="history">
+      <div class="section-heading">
+        <div><span class="eyebrow">YOUR RECENT ACTIVITY</span><h2>Cleaning history</h2></div>
+        <a class="history-link" href="{{ url_for('api_history') }}">VIEW ALL ACTIVITY <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+      <div class="history-panel">
+        <div class="history-panel-head"><div><span class="history-live-dot"></span> OPERATION LOG</div><span>LOCAL DATABASE / SQLITE</span></div>
+        <div class="history-table-wrap">
+          <table class="history-table">
+            <thead><tr><th>FEATURE</th><th>ITEMS CLEANED</th><th>SPACE FREED</th><th>STATUS</th><th>DATE</th></tr></thead>
+            <tbody id="history-body">
+              {% for l in history %}
+              <tr>
+                <td><strong>{{ l.feature }}</strong></td>
+                <td>{{ l.files_cleaned }}</td>
+                <td>{{ l.space_freed_mb }} MB</td>
+                <td><span class="badge badge-{{ l.status }}"><i class="fa-solid fa-circle"></i>{{ l.status }}</span></td>
+                <td class="history-date">{{ l.created_at }}</td>
+              </tr>
+              {% endfor %}
+              {% if not history %}
+              <tr><td colspan="5" class="empty"><span class="empty-icon"><i class="fa-solid fa-box-open"></i></span><strong>No activity recorded yet</strong><small>Your cleaning operations will appear here after your first scan and cleanup.</small></td></tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer"><span>DRV<span class="footer-period">.</span> PC CLEANER</span><span>SAFE BY DESIGN <i class="fa-solid fa-shield-halved"></i></span><span>© 2026 DRV</span></footer>
+  </main>
+</div>
+<script>
+  function openSidebar() {
+    document.getElementById('app-sidebar')?.classList.add('open');
+    document.getElementById('sidebar-scrim')?.classList.add('visible');
+    document.body.classList.add('sidebar-open');
+  }
+  function closeSidebar() {
+    document.getElementById('app-sidebar')?.classList.remove('open');
+    document.getElementById('sidebar-scrim')?.classList.remove('visible');
+    document.body.classList.remove('sidebar-open');
+  }
+</script>
+{% endblock %}

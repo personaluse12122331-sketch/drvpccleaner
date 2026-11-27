@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Sign in — DRV PC Cleaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="login-body">
+  <div class="login-noise"></div>
+  <div class="login-shell">
+    <aside class="login-showcase">
+      <a class="brand login-brand" href="#">
+        <span class="brand-mark"><i class="fa-solid fa-broom"></i></span>
+        <span class="brand-copy"><strong>DRV<span>.</span></strong><small>PC CLEANER</small></span>
+      </a>
+      <div class="showcase-copy">
+        <span class="hero-kicker"><span class="kicker-line"></span> THE NEW STANDARD IN PC CARE</span>
+        <h1>Make room<br>for <em>better.</em></h1>
+        <p>Keep your digital workspace sharp, organized, and running with confidence.</p>
+      </div>
+      <div class="showcase-visual">
+        <div class="showcase-orbit orbit-a"></div><div class="showcase-orbit orbit-b"></div><div class="showcase-orbit orbit-c"></div>
+        <div class="showcase-center"><i class="fa-solid fa-broom"></i></div>
+        <div class="showcase-chip chip-a"><i class="fa-solid fa-shield-halved"></i> SAFE CLEANING</div>
+        <div class="showcase-chip chip-b"><i class="fa-solid fa-database"></i> BACKUP FIRST</div>
+      </div>
+      <div class="showcase-bottom"><span>DESIGNED FOR A CLEANER SYSTEM</span><span>DRV / 001</span></div>
+    </aside>
+
+    <main class="login-main">
+      <div class="login-main-top"><span>WELCOME TO DRV</span><span class="login-secure"><i class="fa-solid fa-lock"></i> SECURE ACCESS</span></div>
+      <div class="login-card">
+        <div class="login-mobile-brand">
+          <span class="brand-mark"><i class="fa-solid fa-broom"></i></span>
+          <span class="brand-copy"><strong>DRV<span>.</span></strong><small>PC CLEANER</small></span>
+        </div>
+        <span class="eyebrow">YOUR WORKSPACE AWAITS</span>
+        <h2>Welcome<br>back<span class="heading-period">.</span></h2>
+        <p class="login-description">Sign in to your DRV account and take control of your PC care.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="login-flashes">
+            {% for category, message in messages %}
+              <div class="flash {{ category }}"><i class="fa-solid fa-circle-info"></i>{{ message }}</div>
+            {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <div class="login-divider"><span>CONTINUE WITH YOUR ACCOUNT</span></div>
+        <a href="{{ url_for('auth_google') }}" class="btn-google-block">
+          <span class="google-icon"><i class="fa-brands fa-google"></i></span>
+          <span>Continue with Google</span>
+          <i class="fa-solid fa-arrow-right google-arrow"></i>
+        </a>
+        <div class="login-assurance"><i class="fa-solid fa-shield-halved"></i><span>Your sign-in is protected by Google authentication.</span></div>
+      </div>
+      <footer class="login-footer"><span>© 2026 DRV PC CLEANER</span><span>SAFE BY DESIGN <i class="fa-solid fa-circle"></i></span></footer>
+    </main>
+  </div>
+</body>
+</html>
